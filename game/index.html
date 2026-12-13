@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunbanner Vale — a turn-based tactics tale</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="banner-mark">⚑</span><div><h1>Sunbanner Vale</h1><p id="mission-name">Mission 1 · Meadow Crossing</p></div></div>
+    <div class="stat"><label>ROUND</label><b id="st-round">1</b></div>
+    <div class="stat"><label>HEROES</label><b id="st-heroes">5 standing</b></div>
+    <div class="stat enemy"><label>RAIDERS</label><b id="st-enemies">6 left</b></div>
+    <div class="stat wide"><label>OBJECTIVE</label><b id="st-objective">Defeat every raider!</b></div>
+    <div class="stat gold"><label>STARS</label><b id="st-stars">☆ ☆ ☆</b></div>
+  </header>
+
+  <div id="initiative" aria-label="turn order">
+    <span class="init-label">TURN<br>ORDER</span>
+    <div id="init-track"></div>
+    <div id="phase-banner">Your move</div>
+  </div>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="792" height="594" aria-label="Sunbanner Vale battlefield: a 12 by 9 grid. Click a highlighted tile to move the active hero, click a red-ringed raider to attack."></canvas>
+      <div id="overlay" class="hidden"></div>
+    </section>
+
+    <aside id="panel">
+      <div id="unit-card"></div>
+      <div id="forecast" class="hidden"></div>
+      <div id="actions">
+        <button id="btn-attack" class="act primary">⚔ Attack <kbd>1</kbd></button>
+        <button id="btn-ability" class="act">✦ Ability <kbd>2</kbd></button>
+        <button id="btn-undo" class="act">↩ Undo move <kbd>U</kbd></button>
+        <button id="btn-wait" class="act end">⏭ Wait / End turn <kbd>E</kbd></button>
+      </div>
+      <div id="missions">
+        <button data-mission="0" class="mission-btn">1 · Crossing</button>
+        <button data-mission="1" class="mission-btn">2 · Pinewood</button>
+        <button data-mission="2" class="mission-btn">3 · Fort</button>
+        <button id="btn-restart" class="mission-btn">↻ Restart</button>
+      </div>
+      <h3 id="log-title">⚑ Battle log</h3>
+      <div id="log"></div>
+    </aside>
+  </main>
+
+  <footer id="controls">
+    <div id="hint">Click a <b class="hl-blue">blue tile</b> to move · click a <b class="hl-red">red-ringed raider</b> to attack · hover for forecast</div>
+    <div id="keys">Arrows/WASD cursor · Enter confirm · Tab next hero · H help · M mute</div>
+    <button id="help-btn" class="small">? Help &amp; roster</button>
+    <button id="mute-btn" class="small">♪ Sound</button>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
